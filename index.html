@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121d19">
+  <title>CodeMaster · Serial Automation</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="digital-insert.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><span class="brand-words"><small>D’Studio’s</small><b>CodeMaster</b></span></div>
+      <div class="workspace-label">SERIAL AUTOMATION</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌁</span> Overview</button>
+        <button class="nav-item" data-view="generate"><span>＋</span> Generate</button>
+        <button class="nav-item" data-view="history"><span>↺</span> Serial history</button>
+        <button class="nav-item" data-view="countries"><span>◎</span> Country rules</button>
+        <button class="nav-item" data-view="import"><span>⇧</span> Legacy import</button>
+        <button class="nav-item" data-view="digital-insert"><span>▦</span> Digital Insert</button>
+        <button class="nav-item" data-view="automation"><span>⚡</span> Automation</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="system-card"><span class="pulse"></span><div><strong>System operational</strong><small>All sequences available</small></div></div>
+        <button class="profile"><span>AK</span><div><strong>Administrator</strong><small>Workspace owner</small></div><b>···</b></button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>CodeMaster</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><button class="secondary top-appearance-btn" id="globalAppearanceBtn" type="button" title="Change CodeMaster colors"><b>◐</b><span>Appearance</span></button><button class="icon-btn" aria-label="Notifications">♢<i></i></button><div class="download-menu"><button class="secondary compact download-all-btn" id="downloadAllBtn">⇩ Download Data</button><div class="download-options hidden" id="downloadOptions"><button type="button" data-download-format="excel"><b>Excel</b><small>Worksheet-format country tabs</small></button><button type="button" data-download-format="pdf"><b>PDF</b><small>Country &amp; date report</small></button></div></div><button class="primary compact" data-go="generate">＋ Generate serial</button></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="dashboard-view">
+          <div class="page-heading"><div><p class="eyebrow">MONDAY, 14 JULY</p><h1>Good afternoon, Amit.</h1><p>Here’s what’s happening across your serial operations.</p></div><button class="primary" data-go="generate">＋ Generate serial</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">↗</span><span class="trend">Clean</span></div><small>SERIALS GENERATED</small><strong id="totalStat">0</strong><p>Waiting for approved import data</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon yellow">◎</span><span class="trend">Empty</span></div><small>ACTIVE COUNTRIES</small><strong id="countryStat">0</strong><p>Country codes will come from Excel</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">⚡</span><span class="trend up">99.9%</span></div><small>AUTOMATION SUCCESS</small><strong>99.8%</strong><p>6,271 successful runs</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon coral">⌁</span><span class="trend">Today</span></div><small>GENERATED TODAY</small><strong id="todayStat">0</strong><p>No codes generated yet</p></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel activity-panel">
+              <div class="panel-head"><div><h2>Generation activity</h2><p>Daily serial volume across all countries</p></div><select><option>Last 7 days</option><option>Last 30 days</option></select></div>
+              <div class="chart-wrap"><div class="y-labels"><span>600</span><span>400</span><span>200</span><span>0</span></div><div class="chart" id="chart"></div></div>
+            </article>
+            <article class="panel country-panel">
+              <div class="panel-head"><div><h2>Top countries</h2><p>By serial volume</p></div><button class="text-btn" data-go="countries">View all →</button></div>
+              <div class="country-list" id="topCountries"></div>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel-head"><div><h2>Recent serials</h2><p>Latest automatically generated records</p></div><button class="text-btn" data-go="history">View history →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>SERIAL NUMBER</th><th>COUNTRY</th><th>REFERENCE</th><th>SOURCE</th><th>GENERATED</th><th>STATUS</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="generate-view">
+          <div class="generation-hero">
+            <div class="hero-copy"><span class="hero-kicker">✦ SMART CODE BUILDER</span><h1>Create your next<br><em>artwork identity.</em></h1><p>Country and product intelligence come together in one unique, protected code.</p></div>
+            <div class="hero-flow"><div class="flow-step active"><span>01</span><b>Market</b><small>Choose country</small></div><i></i><div class="flow-step active"><span>02</span><b>Product</b><small>Add product details</small></div><i></i><div class="flow-step"><span>03</span><b>Generate</b><small>Reserve code</small></div></div>
+            <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+          </div>
+          <div class="form-layout">
+            <article class="panel form-card">
+              <div class="form-card-title"><div class="form-title-icon">⌁</div><div><span>ARTWORK DETAILS</span><h2>Build the code</h2></div><b>01 / 02</b></div>
+              <div class="form-group"><label for="countrySelect">Country <span>Create if unavailable</span></label><div class="input-action"><select id="countrySelect"></select><button type="button" id="createCountry">Create</button></div></div>
+              <div class="form-group hidden" id="newCountryGroup"><label for="newCountryInput">New country name</label><input id="newCountryInput" placeholder="Enter country name"></div>
+              <div class="field-pair">
+                <div class="form-group"><label for="countryCodeInput">Country Code <span>Create if unavailable</span></label><div class="input-action"><input id="countryCodeInput" maxlength="6" placeholder="Enter the designated country code"><button type="button" id="createCountryCode">Create</button></div></div>
+                <div class="form-group"><label for="serialCodeInput">Serial Code</label><input id="serialCodeInput" readonly></div>
+              </div>
+              <div class="field-pair brand-strength-pair">
+                <div class="form-group"><label for="brandInput">Brand Name</label><div class="enhanced-input"><span>⌬</span><textarea id="brandInput" rows="2" placeholder="Enter the complete brand name"></textarea></div></div>
+                <div class="form-group"><label for="strengthInput">Strength</label><textarea id="strengthInput" rows="2" placeholder="Enter the complete strength"></textarea></div>
+              </div>
+              <div class="form-group expanded-field"><label for="compositionInput">Composition <span>Optional</span></label><textarea id="compositionInput" rows="2" placeholder="Enter composition if available"></textarea></div>
+              <div class="form-group"><label for="shortCodeInput">Product Code <span>Composition + Strength</span></label><div class="input-action"><input id="shortCodeInput" maxlength="20" placeholder="Enter approved product code"><button type="button" id="createShortCode">Create</button></div></div>
+              <div class="form-group"><label for="partyInput">Party Name <span>Required for assignment</span></label><input id="partyInput" placeholder="Enter the assigned party name"></div>
+              <div class="form-group"><label for="referenceInput">Reference <span>Optional</span></label><input id="referenceInput" placeholder="e.g. PRODUCT-10492"></div>
+              <input type="hidden" id="sourceSelect" value="Manual dashboard">
+              <button class="primary wide generate-action" id="generateBtn"><span><small>READY TO RESERVE</small>Generate artwork code</span><b>→</b></button>
+              <p class="helper">Country Code / Product Code / Universal 4-digit Auto Serial.</p>
+            </article>
+            <article class="preview-card artwork-preview">
+              <div class="preview-top"><div><span class="preview-label">ARTWORK CODE SEQUENCE</span><small>LIVE PROTECTED SEQUENCE</small></div><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="artwork-code-box"><div class="code-shine"></div><div class="previous-code-label">LAST ARTWORK CODE GENERATED</div><div class="preview-code" id="serialPreview">— / — / —</div><div class="code-caption">COUNTRY / PRODUCT CODE / SERIAL</div><div class="assigned-details"><div><small>ASSIGNED COUNTRY</small><strong id="lastAssignedCountry">Not assigned</strong></div><i></i><div><small>PARTY NAME</small><strong id="lastAssignedParty">—</strong></div><i></i><div><small>BRAND / COMPOSITION / STRENGTH</small><strong id="lastAssignedProduct">Awaiting edited Excel data</strong></div></div></div>
+              <div class="next-code-card"><span>NEXT CODE READY</span><strong id="nextArtworkPreview">XXX/CP00/0001</strong><b>Waiting for import</b></div>
+              <div class="preview-details"><div><small>COUNTRY CODE</small><strong id="previewCountryCode">XXX</strong></div><div><small>PRODUCT CODE</small><strong id="previewShortCode">CP00</strong></div><div><small>UNIVERSAL SEQUENCE</small><strong class="safe">● Awaiting baseline</strong></div></div>
+              <div class="assurance-row"><span>✓ Atomic reservation</span><span>✓ Audit trail</span><span>✓ No duplicates</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="history-view">
+          <div class="page-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h1>Serial history</h1><p>Search, select, and manage every generated or imported serial.</p></div><div class="history-actions"><button class="secondary danger-action" id="deleteSelectedBtn" disabled>⌫ Delete Selected</button><button class="secondary" id="exportBtn">⇩ Export CSV</button></div></div>
+          <article class="panel"><div class="filterbar history-filterbar"><div class="history-search-field history-smart-search"><label for="historySearch">Automatic smart search <span>Any one option</span></label><input id="historySearch" placeholder="Artwork code, country, brand, composition or party"></div><div class="history-search-field"><label for="historyCountry">Country-wise search</label><select id="historyCountry"><option value="">All countries</option></select></div><div class="history-search-field"><label for="historyBrand">Brand-wise search</label><input id="historyBrand" placeholder="Enter brand name"></div><div class="history-search-field"><label for="historyComposition">Composition-wise search</label><input id="historyComposition" placeholder="Enter composition"></div><div class="history-search-field"><label for="historyParty">Party Name-wise search</label><input id="historyParty" placeholder="Enter party name"></div><label class="show-deleted-option"><input type="checkbox" id="showDeleted"> Show deleted records</label></div><div class="history-filter-summary"><span id="historySearchCount">0 records found</span><small>Use any one search option; results update automatically.</small></div><div class="table-wrap"><table><thead><tr><th class="select-column"><input type="checkbox" id="selectAllHistory" aria-label="Select all visible records"></th><th>SERIAL NUMBER</th><th>COUNTRY</th><th>REFERENCE</th><th>SOURCE</th><th>GENERATED</th><th>STATUS</th></tr></thead><tbody id="historyBody"></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="countries-view">
+          <div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Country rules</h1><p>Manage prefixes, sequence status, and reset behaviour.</p></div><button class="primary" id="addCountryBtn">＋ Add country</button></div>
+          <div class="rules-grid" id="rulesGrid"></div>
+        </section>
+
+        <section class="view" id="import-view">
+          <div class="page-heading"><div><p class="eyebrow">AUTOMATIC DATA UPDATE</p><h1>Legacy Excel import</h1><p>Upload the approved master file to update country rules and artwork history automatically.</p></div></div>
+          <article class="panel import-panel">
+            <div class="dropzone" id="dropzone"><div class="upload-icon">⇧</div><h2>Drop your Excel, ODS, or CSV file here</h2><p>Valid rows are added automatically. Existing codes are skipped, conflicts are blocked, and composition may be blank.</p><label class="secondary file-label">Choose file<input type="file" id="fileInput" accept=".xlsx,.xls,.ods,.csv" multiple hidden></label></div>
+            <div class="import-steps"><div class="step done"><span>1</span><div><strong>Upload master file</strong><small>Original file remains unchanged</small></div></div><div class="step done"><span>2</span><div><strong>Validate headings</strong><small>Country, party, product, and artwork fields</small></div></div><div class="step done"><span>3</span><div><strong>Prevent duplicates</strong><small>Existing and conflicting rows are not added</small></div></div><div class="step done"><span>4</span><div><strong>Update automatically</strong><small>Country rules and history are refreshed</small></div></div></div>
+            <p class="import-note"><strong>Sequence protection:</strong> imported artwork numbers are reserved and cannot be generated again. The permanent universal counter is not recalculated from a partial test file.</p>
+            <div id="fileList" class="file-list"></div>
+          </article>
+        </section>
+
+        <section class="view" id="digital-insert-view">
+          <div class="page-heading literature-heading">
+            <div><p class="eyebrow">PERMANENT LITERATURE ACCESS</p><h1>Digital Insert</h1><p>Intelligent Literature QR Code System</p></div>
+            <div class="literature-heading-actions"><button class="secondary literature-appearance-btn" id="literatureAppearanceBtn">◐ Appearance</button><button class="primary" id="createLiteratureBtn">＋ Create Literature QR</button></div>
+          </div>
+          <div class="literature-principle"><span>▦</span><div><strong>One Artwork Code → One Permanent QR Code → Multiple Literature Revisions</strong><small>Records are saved automatically in this browser. Replacing a PDF never changes its QR identity. A central database will provide the same lock across all users and computers.</small></div><b>SAVED + LOCKED</b></div>
+          <div class="stat-grid literature-stat-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">▦</span><span class="trend">Permanent</span></div><small>TOTAL LITERATURE QR</small><strong id="literatureTotalStat">0</strong><p>All retained records</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">✓</span><span class="trend">Available</span></div><small>ACTIVE QR CODES</small><strong id="literatureActiveStat">0</strong><p>Ready for packaging</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon yellow">↺</span><span class="trend">Versioned</span></div><small>LITERATURE UPDATED</small><strong id="literatureUpdatedStat">0</strong><p>Revised PDF records</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon coral">◷</span><span class="trend">Audit</span></div><small>RECENT UPDATES</small><strong id="literatureRecentStat">0</strong><p>During last 30 days</p></article>
+          </div>
+          <div class="literature-layout">
+            <article class="panel literature-records-panel">
+              <div class="panel-head literature-panel-head"><div><h2>Literature QR records</h2><p>Search using any one option</p></div><span id="literatureResultCount">0 records</span></div>
+              <div class="literature-search-grid">
+                <div class="form-group"><label for="literatureArtworkSearch">Artwork Code</label><input id="literatureArtworkSearch" placeholder="Search artwork code"></div>
+                <div class="form-group"><label for="literatureItemSearch">Item Name</label><input id="literatureItemSearch" placeholder="Search item or product"></div>
+                <div class="form-group"><label for="literatureQrSearch">QR Code ID</label><input id="literatureQrSearch" placeholder="e.g. LQR000125"></div>
+              </div>
+              <div class="table-wrap literature-table-wrap"><table class="literature-table"><thead><tr><th>QR ID</th><th>ARTWORK CODE</th><th>ITEM NAME</th><th>VERSION</th><th>UPDATED</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="literatureTableBody"></tbody></table></div>
+            </article>
+            <article class="literature-preview-panel" id="literaturePreviewPanel">
+              <div class="literature-empty-preview" id="literatureEmptyPreview"><span>▦</span><strong>Select a Literature QR record</strong><p>Its permanent QR preview and download options will appear here.</p></div>
+              <div class="literature-selected hidden" id="literatureSelectedPreview">
+                <div class="literature-preview-top"><div><small>PERMANENT QR RECORD</small><strong id="selectedLiteratureQrId">—</strong></div><span id="selectedLiteratureStatus">Active</span></div>
+                <div class="literature-qr-frame" id="literatureQrPreview"></div>
+                <div class="literature-selected-info"><div><small>ARTWORK CODE</small><strong id="selectedLiteratureArtwork">—</strong></div><div><small>ITEM NAME</small><strong id="selectedLiteratureItem">—</strong></div><div><small>CURRENT FILE</small><strong id="selectedLiteratureFile">—</strong></div><div><small>VERSION / UPDATED</small><strong id="selectedLiteratureVersion">—</strong></div></div>
+                <div class="permanent-url-box"><small>PERMANENT LITERATURE URL</small><code id="selectedLiteratureUrl">—</code><button id="copyLiteratureUrl" type="button">Copy</button></div>
+                <div class="literature-action-label">DOWNLOAD LITERATURE QR CODE</div>
+                <div class="literature-downloads"><button data-qr-download="png">PNG</button><button data-qr-download="svg">SVG</button><button data-qr-download="pdf">PDF</button></div>
+                <div class="literature-main-actions"><button class="secondary" id="viewLiteratureBtn">View Literature</button><button class="secondary" id="replaceLiteratureBtn">Replace PDF</button><button class="primary" id="literatureHistoryBtn">History</button></div>
+                <p class="production-url-note">Add the approved company domain before using the QR on final printed cartons.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="automation-view">
+          <div class="page-heading"><div><p class="eyebrow">WORKFLOWS</p><h1>Automation</h1><p>Control how serials are generated, verified, and delivered.</p></div><button class="primary" id="saveAutomation">Save changes</button></div>
+          <div class="automation-grid">
+            <article class="panel setting-card"><div class="setting-head"><span class="stat-icon green">⚡</span><div><h2>Automatic generation</h2><p>Create a serial when an approved event arrives.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="form-group"><label>Primary trigger</label><select><option>API or integration request</option><option>New order created</option><option>Approved Excel row</option></select></div></article>
+            <article class="panel setting-card"><div class="setting-head"><span class="stat-icon blue">✓</span><div><h2>Duplicate prevention</h2><p>Validate against legacy and live serial records.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="info-row"><span>Atomic sequence lock</span><b>Required</b></div><div class="info-row"><span>Reference idempotency</span><b>Enabled</b></div></article>
+            <article class="panel setting-card"><div class="setting-head"><span class="stat-icon yellow">↺</span><div><h2>Failure recovery</h2><p>Retry transient failures and alert an administrator.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="form-group"><label>Retry attempts</label><select><option>3 attempts</option><option>5 attempts</option></select></div></article>
+            <article class="panel setting-card"><div class="setting-head"><span class="stat-icon coral">♢</span><div><h2>Notifications</h2><p>Send a summary when an automation needs attention.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="form-group"><label>Notify on</label><select><option>Failures only</option><option>Every generation</option><option>Daily summary</option></select></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="integration-view">
+          <div class="erp-hero">
+            <div class="erp-brand"><div class="erp-logo">NG</div><div><span>SPINENEXTGEN</span><h1>NextGen ERP Integration</h1><p>Connect ERP product masters to automatic artwork-code generation.</p></div></div>
+            <div class="erp-status"><i></i><div><small>CONNECTION STATUS</small><strong>Awaiting API access</strong></div></div>
+          </div>
+
+          <div class="erp-flow panel">
+            <div class="erp-flow-step"><span>1</span><div><small>NEXTGEN ERP</small><strong>Product created or updated</strong></div></div><b>→</b>
+            <div class="erp-flow-step"><span>2</span><div><small>CODEMASTER</small><strong>Read country, composition and strength</strong></div></div><b>→</b>
+            <div class="erp-flow-step"><span>3</span><div><small>GENERATION</small><strong>Create country/product/serial</strong></div></div><b>→</b>
+            <div class="erp-flow-step"><span>4</span><div><small>WRITE BACK</small><strong>Save artwork code in ERP</strong></div></div>
+          </div>
+
+          <div class="erp-layout">
+            <article class="panel erp-config">
+              <div class="panel-head"><div><h2>Connection setup</h2><p>Production connection details supplied by the ERP administrator</p></div><span class="config-badge">DRAFT</span></div>
+              <div class="form-group"><label>ERP Portal</label><div class="url-field"><input value="https://nextgenvrl.spinebms.com/erp/home" readonly><a href="https://nextgenvrl.spinebms.com/erp/home" target="_blank" rel="noopener">Open portal ↗</a></div></div>
+              <div class="field-pair"><div class="form-group"><label>Integration method</label><select id="erpMethod"><option>REST API (Recommended)</option><option>Scheduled Excel/CSV exchange</option><option>Database middleware</option></select></div><div class="form-group"><label>Trigger</label><select><option>Product master approved</option><option>Artwork request created</option><option>Manual ERP action</option></select></div></div>
+              <div class="form-group"><label>API Base URL <span>Required from ERP administrator</span></label><input id="erpApiUrl" placeholder="e.g. https://.../api/v1"></div>
+              <div class="field-pair"><div class="form-group"><label>Company / Tenant ID</label><input placeholder="Enter tenant identifier"></div><div class="form-group"><label>Authentication</label><select><option>Secure API token</option><option>OAuth 2.0</option><option>Service account</option></select></div></div>
+              <div class="credential-note"><span>🔒</span><p><strong>Credentials stay on the server.</strong> Do not enter your ERP login password into this prototype.</p></div>
+              <div class="erp-actions"><button class="secondary" id="testErpConnection">Test connection</button><button class="primary" id="saveErpDraft">Save integration draft</button></div>
+            </article>
+
+            <article class="panel mapping-card">
+              <div class="panel-head"><div><h2>ERP field mapping</h2><p>Information CodeMaster needs for generation</p></div><span class="mapping-count">4 fields</span></div>
+              <div class="mapping-list">
+                <div class="mapping-row"><div><small>NEXTGEN ERP FIELD</small><strong>Country / Market</strong></div><span>→</span><div><small>CODEMASTER FIELD</small><strong>Country Code</strong></div><i>Required</i></div>
+                <div class="mapping-row"><div><small>NEXTGEN ERP FIELD</small><strong>Salt / Composition</strong></div><span>→</span><div><small>CODEMASTER FIELD</small><strong>Composition</strong></div><i>Required</i></div>
+                <div class="mapping-row"><div><small>NEXTGEN ERP FIELD</small><strong>Composition + Strength</strong></div><span>→</span><div><small>CODEMASTER FIELD</small><strong>Product Code</strong></div><i>Required</i></div>
+                <div class="mapping-row"><div><small>NEXTGEN ERP FIELD</small><strong>Product / Item ID</strong></div><span>→</span><div><small>CODEMASTER FIELD</small><strong>ERP Reference</strong></div><i>Required</i></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel requirements-card">
+            <div><span class="requirements-icon">✓</span><div><h2>What we need from the NextGen ERP administrator</h2><p>No production connection will be attempted until these items are available.</p></div></div>
+            <ul><li><span>1</span>API documentation or approved integration method</li><li><span>2</span>Test environment and service-account access</li><li><span>3</span>Exact ERP product-master field names</li><li><span>4</span>Writable field for the generated artwork code</li></ul>
+          </article>
+        </section>
+      </div>
+      <aside class="quick-links-rail" aria-label="Quick links">
+        <div class="rail-decoration"></div>
+        <div class="quick-links-panel">
+          <div class="quick-links-title"><div><small>WORKSPACE</small><strong>Quick Links</strong></div><span>↗</span></div>
+          <p>Open your connected tools without leaving CodeMaster.</p>
+          <div class="quick-links-grid">
+            <button class="quick-link validoc" data-quick-link="Validoc"><i>VD</i><span><strong>Validoc</strong><small>Documents &amp; approvals</small></span><b>↗</b></button>
+            <button class="quick-link itemcode" data-quick-link="Item Code"><i>IC</i><span><strong>Item Code</strong><small>Product item masters</small></span><b>↗</b></button>
+            <button class="quick-link artwork" data-quick-link="Artwork Uploading"><i>AU</i><span><strong>Artwork Uploading</strong><small>Upload artwork files</small></span><b>↗</b></button>
+            <button class="quick-link literature" data-quick-link="Digital Literature"><i>DI</i><span><strong>Digital Insert</strong><small>Literature QR management</small></span><b>↗</b></button>
+            <button class="quick-link bms" data-quick-link="Transfer BMS Data"><i>TB</i><span><strong>Transfer BMS Data</strong><small>Business data transfer</small></span><b>↗</b></button>
+          </div>
+        </div>
+        <div class="rail-foot"><span></span><small>5 tools ready</small></div>
+      </aside>
+      <section class="surbhi-companion" id="surbhiCompanion" data-state="idle" aria-label="Surbhi AI Assistant">
+        <div class="surbhi-companion-head">
+          <div><strong>Surbhi</strong><small>AI workflow assistant</small></div>
+          <div>
+            <button type="button" id="assistantDemoBtn" title="Play Surbhi animation preview" aria-label="Play Surbhi animation preview">▶</button>
+            <button type="button" id="assistantSettingsBtn" title="Assistant settings" aria-label="Assistant settings">⚙</button>
+            <button type="button" id="assistantMinimizeBtn" title="Minimize Surbhi" aria-label="Minimize Surbhi">−</button>
+            <button type="button" id="assistantCloseBtn" title="Close Surbhi for this session" aria-label="Close Surbhi">×</button>
+          </div>
+        </div>
+        <div class="surbhi-companion-body">
+          <div class="surbhi-portrait">
+            <span class="surbhi-state-ring"></span>
+            <img src="assistant-character.png" alt="Surbhi AI Assistant giving a thumbs up">
+            <span class="surbhi-expression-badge" id="assistantExpressionBadge">● ● ●</span>
+            <div class="surbhi-particles" id="assistantParticles" aria-hidden="true"></div>
+          </div>
+          <div class="surbhi-bubble info" id="assistantBubble" role="status" aria-live="polite">
+            <small id="assistantStateLabel">READY TO HELP</small>
+            <strong id="assistantMessageTitle">Hello, I’m Surbhi.</strong>
+            <span id="assistantMessageText">I’ll guide validated CodeMaster actions.</span>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="surbhi-reopen hidden" id="assistantReopenBtn" title="Open Surbhi AI Assistant" aria-label="Open Surbhi AI Assistant"><img src="assistant-character.png" alt=""><span>S</span></button>
+      <footer class="studio-footer" aria-label="AI-First Innovation by D'Studio">
+        <strong class="studio-signature"><i>AI-First</i> <i>Innovation by</i> <i class="studio-link" tabindex="0">D'Studio<span class="studio-hover-message">Jump to D’Studio’s World</span></i></strong>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="successDialog"><button class="dialog-close" id="dialogClose">×</button><div class="success-check">✓</div><p class="eyebrow">ARTWORK CODE GENERATED</p><h2 id="generatedCode">— / — / —</h2><p>The code has been reserved and added to the audit history.</p><button class="primary wide" id="copyBtn">Copy artwork code</button></dialog>
+  <dialog id="deleteDialog" class="delete-dialog">
+    <button class="dialog-close" id="deleteDialogClose" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">AUDIT-SAFE DELETION</p>
+    <h2>Delete selected records</h2>
+    <p id="deleteSelectionCount">The selected records will be removed from the active list.</p>
+    <div class="form-group delete-reason-field">
+      <label for="deleteReason">Reason for deletion <span>Required</span></label>
+      <textarea id="deleteReason" rows="4" maxlength="300" placeholder="Enter the reason for deleting these records"></textarea>
+      <small>This reason and the deletion time will remain in the audit history.</small>
+    </div>
+    <div class="delete-dialog-actions">
+      <button class="secondary" id="cancelDeleteBtn" type="button">Cancel</button>
+      <button class="primary delete-confirm-btn" id="confirmDeleteBtn" type="button">Delete Selected</button>
+    </div>
+  </dialog>
+  <dialog id="countryRuleDialog" class="country-rule-dialog">
+    <button class="dialog-close" id="countryRuleDialogClose" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">COUNTRY MASTER</p>
+    <h2>Modify country rule</h2>
+    <div class="country-rule-form">
+      <div class="form-group"><label for="editCountryName">Country Name</label><input id="editCountryName" maxlength="80"></div>
+      <div class="form-group"><label for="editCountryCode">Country Code <span>Permanent</span></label><input id="editCountryCode" maxlength="6" readonly></div>
+      <div class="form-group"><label for="editCountryRegion">Region</label><input id="editCountryRegion" maxlength="80"></div>
+    </div>
+    <p class="rule-dialog-note">Changes apply to future generation. Historical artwork codes remain unchanged.</p>
+    <div class="delete-dialog-actions"><button class="secondary" id="cancelCountryRuleBtn" type="button">Cancel</button><button class="primary" id="saveCountryRuleBtn" type="button">Save Changes</button></div>
+  </dialog>
+  <dialog id="countryRuleDeleteDialog" class="delete-dialog country-rule-dialog">
+    <button class="dialog-close" id="countryRuleDeleteClose" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">AUDIT-SAFE COUNTRY DELETION</p>
+    <h2>Delete country rule</h2>
+    <p id="countryRuleDeleteSummary">The country will be removed from future artwork generation.</p>
+    <div class="form-group delete-reason-field"><label for="countryRuleDeleteReason">Reason for deletion <span>Required</span></label><textarea id="countryRuleDeleteReason" rows="4" maxlength="300" placeholder="Enter the reason for deleting this country rule"></textarea><small>Historical artwork records will remain unchanged.</small></div>
+    <div class="delete-dialog-actions"><button class="secondary" id="cancelCountryRuleDeleteBtn" type="button">Cancel</button><button class="primary delete-confirm-btn" id="confirmCountryRuleDeleteBtn" type="button">Delete Country Rule</button></div>
+  </dialog>
+  <dialog id="duplicateDialog" class="duplicate-dialog">
+    <button class="dialog-close" id="duplicateDialogClose" type="button" aria-label="Close">&times;</button>
+    <div class="duplicate-icon">!</div>
+    <p class="eyebrow">AUTOMATION CHECK</p>
+    <h2>Artwork details already available</h2>
+    <p>A code is already available for this country, party, product code and strength. Composition is optional, and no new serial number was consumed.</p>
+    <div class="duplicate-details"><div><small>AVAILABLE ARTWORK CODE</small><strong id="duplicateExistingCode">—</strong></div><div><small>COUNTRY</small><strong id="duplicateCountry">—</strong></div><div><small>PARTY NAME</small><strong id="duplicateParty">—</strong></div><div><small>FORMULATION / COMPOSITION / STRENGTH</small><strong id="duplicateProduct">—</strong></div></div>
+    <div class="delete-dialog-actions"><button class="secondary" id="closeDuplicateBtn" type="button">Close</button><button class="primary" id="reviewDuplicateBtn" type="button">Review Serial History</button></div>
+  </dialog>
+  <dialog id="createLiteratureDialog" class="literature-dialog">
+    <button class="dialog-close" data-literature-close="create" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">NEW PERMANENT RECORD</p><h2>Create Literature QR</h2>
+    <p>The QR ID and URL created here will remain unchanged for every future PDF revision.</p>
+    <div class="literature-dialog-form">
+      <div class="form-group"><label for="literatureArtworkInput">Artwork Code <span>Required</span></label><input id="literatureArtworkInput" list="artworkCodeOptions" maxlength="80" placeholder="e.g. B01/OZ500/0001"><datalist id="artworkCodeOptions"></datalist></div>
+      <div class="form-group"><label for="literatureItemInput">Item Name / Product Name <span>Required</span></label><input id="literatureItemInput" maxlength="160" placeholder="Enter complete item name"></div>
+      <div class="form-group"><label for="literaturePdfInput">PDF Literature File <span>Required</span></label><label class="literature-file-picker"><input id="literaturePdfInput" type="file" accept="application/pdf,.pdf" hidden><span>Choose approved PDF</span><strong id="literaturePdfName">No file selected</strong></label></div>
+      <div class="form-group"><label for="literatureCreatedBy">Created By</label><input id="literatureCreatedBy" maxlength="80" value="Amit"></div>
+    </div>
+    <div class="literature-form-message" id="literatureCreateMessage" aria-live="polite"></div>
+    <div class="literature-dialog-actions"><button class="secondary" data-literature-close="create" type="button">Cancel</button><button class="primary" id="confirmCreateLiteratureBtn" type="button">Generate Permanent QR</button></div>
+  </dialog>
+  <dialog id="replaceLiteratureDialog" class="literature-dialog">
+    <button class="dialog-close" data-literature-close="replace" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">CONTROLLED PDF REVISION</p><h2>Replace Literature PDF</h2>
+    <div class="literature-warning"><strong>You are replacing the Literature PDF linked with this QR Code.</strong><span>The QR Code and QR URL will remain unchanged.</span></div>
+    <div class="literature-dialog-form"><div class="form-group"><label>QR Record</label><input id="replaceLiteratureRecord" readonly></div><div class="form-group"><label for="replacementPdfInput">Revised PDF <span>Required</span></label><label class="literature-file-picker"><input id="replacementPdfInput" type="file" accept="application/pdf,.pdf" hidden><span>Choose revised PDF</span><strong id="replacementPdfName">No file selected</strong></label></div><div class="form-group"><label for="literatureUpdatedBy">Updated By</label><input id="literatureUpdatedBy" maxlength="80" value="Amit"></div></div>
+    <div class="literature-form-message" id="literatureReplaceMessage" aria-live="polite"></div>
+    <div class="literature-dialog-actions"><button class="secondary" data-literature-close="replace" type="button">Cancel</button><button class="primary" id="confirmReplaceLiteratureBtn" type="button">Replace PDF · Keep Same QR</button></div>
+  </dialog>
+  <dialog id="literatureHistoryDialog" class="literature-dialog literature-history-dialog">
+    <button class="dialog-close" data-literature-close="history" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">IMMUTABLE AUDIT TRAIL</p><h2 id="literatureHistoryTitle">Literature History</h2><p>Every PDF revision is retained without changing the permanent QR Code.</p>
+    <div class="table-wrap"><table><thead><tr><th>VERSION</th><th>DATE &amp; TIME</th><th>ARTWORK CODE</th><th>ITEM NAME</th><th>LITERATURE FILE</th><th>ACTION</th><th>PREVIOUS</th><th>NEW</th><th>UPDATED BY</th></tr></thead><tbody id="literatureHistoryBody"></tbody></table></div>
+    <div class="literature-dialog-actions"><button class="primary" data-literature-close="history" type="button">Close History</button></div>
+  </dialog>
+  <dialog id="duplicateLiteratureDialog" class="literature-dialog">
+    <button class="dialog-close" data-literature-close="duplicate" type="button" aria-label="Close">&times;</button><div class="duplicate-icon">!</div><p class="eyebrow">DUPLICATE PREVENTION</p><h2>Literature QR already exists</h2><p>A permanent Literature QR Code already exists for this Artwork Code. A second QR cannot be created.</p><div class="duplicate-details"><div><small>QR CODE ID</small><strong id="duplicateLiteratureQrId">—</strong></div><div><small>ARTWORK CODE</small><strong id="duplicateLiteratureArtwork">—</strong></div></div><div class="literature-dialog-actions"><button class="secondary" id="viewExistingLiteratureBtn" type="button">View Existing QR</button><button class="primary" id="replaceExistingLiteratureBtn" type="button">Replace Literature PDF</button></div>
+  </dialog>
+  <dialog id="literatureAppearanceDialog" class="literature-dialog appearance-dialog">
+    <button class="dialog-close" data-literature-close="appearance" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">CODEMASTER COLOR APPEARANCE</p><h2>Choose software appearance</h2><p>Your selection applies throughout CodeMaster and is saved automatically for future visits.</p>
+    <div class="appearance-options" id="literatureAppearanceOptions">
+      <button type="button" data-literature-theme="validity"><i><span></span><span></span></i><strong>Validity Green</strong><small>Professional green and blue</small><b>✓</b></button>
+      <button type="button" data-literature-theme="ocean"><i><span></span><span></span></i><strong>Ocean Blue</strong><small>Clean blue and cyan</small><b>✓</b></button>
+      <button type="button" data-literature-theme="violet"><i><span></span><span></span></i><strong>Violet</strong><small>Purple and indigo</small><b>✓</b></button>
+      <button type="button" data-literature-theme="sunrise"><i><span></span><span></span></i><strong>Sunrise</strong><small>Orange and yellow accent</small><b>✓</b></button>
+      <button type="button" data-literature-theme="mint-light"><i><span></span><span></span></i><strong>Mint Breeze</strong><small>Light mint and soft blue</small><b>✓</b></button>
+      <button type="button" data-literature-theme="sky-light"><i><span></span><span></span></i><strong>Sky Pearl</strong><small>Light sky and gentle cyan</small><b>✓</b></button>
+      <button type="button" data-literature-theme="lavender-light"><i><span></span><span></span></i><strong>Lavender Mist</strong><small>Light lavender and periwinkle</small><b>✓</b></button>
+      <button type="button" data-literature-theme="peach-light"><i><span></span><span></span></i><strong>Peach Glow</strong><small>Light peach and warm yellow</small><b>✓</b></button>
+    </div>
+    <div class="appearance-storage-note"><span>✓</span><div><strong>Applied throughout the software</strong><small>This changes appearance only. Serials, QR identity, PDFs, and audit records remain unchanged.</small></div></div>
+    <div class="literature-dialog-actions"><button class="primary" data-literature-close="appearance" type="button">Done</button></div>
+  </dialog>
+  <dialog id="assistantSettingsDialog" class="assistant-settings-dialog">
+    <button class="dialog-close" id="assistantSettingsClose" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">SURBHI PREFERENCES</p><h2>Surbhi AI Assistant</h2><p>Control how Surbhi appears and reacts to validated workflow events.</p>
+    <div class="assistant-setting-list">
+      <label><span><strong>Show on login</strong><small>Open Surbhi in each new session</small></span><input type="checkbox" id="assistantShowOnLogin"></label>
+      <label><span><strong>Expression animations</strong><small>Use different motion for each reaction</small></span><input type="checkbox" id="assistantAnimations"></label>
+      <label><span><strong>Sound</strong><small>Optional short reaction tones · Off by default</small></span><input type="checkbox" id="assistantSound"></label>
+      <label><span><strong>Minimize by default</strong><small>Start Surbhi in compact form</small></span><input type="checkbox" id="assistantMinimizeDefault"></label>
+      <label><span><strong>Message frequency</strong><small>Control occasional idle guidance</small></span><select id="assistantMessageFrequency"><option value="quiet">Quiet</option><option value="normal">Normal</option><option value="frequent">Frequent</option></select></label>
+    </div>
+    <div class="assistant-settings-actions"><button type="button" class="secondary" id="assistantResetBtn">Reset</button><button type="button" class="primary" id="assistantSettingsDone">Done</button></div>
+  </dialog>
+  <div class="toast" id="toast">Changes saved successfully</div>
+  <script src="test-data.js"></script>
+  <script src="app.js"></script>
+  <script src="digital-insert.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>

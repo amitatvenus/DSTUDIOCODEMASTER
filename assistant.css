@@ -1,0 +1,82 @@
+.surbhi-companion{position:fixed;right:238px;bottom:55px;width:320px;z-index:12;color:var(--ink);pointer-events:none;filter:drop-shadow(0 16px 24px rgba(25,60,69,.16));transition:opacity .22s ease,transform .25s ease}.surbhi-companion.hidden{display:none!important}.surbhi-companion-head{height:38px;padding:0 0 5px 11px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto}.surbhi-companion-head strong,.surbhi-companion-head small{display:block;text-shadow:0 1px 8px rgba(255,255,255,.95)}.surbhi-companion-head strong{font:700 12px "Montserrat","Manrope",sans-serif;color:var(--app-primary)}.surbhi-companion-head small{margin-top:2px;color:var(--muted);font:500 7px "Montserrat","Manrope",sans-serif;letter-spacing:.3px}.surbhi-companion-head>div:last-child{display:flex;gap:5px}.surbhi-companion-head button{width:29px;height:29px;border:1px solid rgba(255,255,255,.78);border-radius:10px;background:color-mix(in srgb,var(--app-paper) 80%,transparent);backdrop-filter:blur(10px);color:var(--app-primary);font:700 13px "Montserrat","Manrope",sans-serif;box-shadow:0 6px 16px rgba(29,72,82,.1);cursor:pointer}.surbhi-companion-head button:hover{background:#fff;transform:translateY(-1px)}
+.surbhi-companion-body{display:grid;grid-template-columns:164px 1fr;gap:8px;align-items:center}.surbhi-portrait{position:relative;width:164px;height:204px;pointer-events:none;transform-origin:50% 88%}.surbhi-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:82px 82px 32px 32px;border:3px solid rgba(255,255,255,.88);box-shadow:0 13px 28px color-mix(in srgb,var(--app-primary) 18%,transparent);transform-origin:50% 82%}.surbhi-state-ring{position:absolute;inset:-5px;z-index:-1;border-radius:88px 88px 37px 37px;background:linear-gradient(145deg,var(--app-primary),var(--app-secondary),var(--app-accent));opacity:.58;filter:blur(2px)}.surbhi-expression-badge{position:absolute;right:-4px;top:9px;min-width:33px;height:27px;padding:0 7px;border:2px solid white;border-radius:16px;background:var(--app-primary);color:#fff;display:grid;place-items:center;font:800 9px "Montserrat","Manrope",sans-serif;box-shadow:0 7px 17px rgba(36,66,76,.18);transition:.2s}
+.surbhi-bubble{position:relative;pointer-events:auto;padding:11px 12px;border:1px solid rgba(255,255,255,.82);border-radius:13px;background:color-mix(in srgb,var(--app-paper) 84%,transparent);backdrop-filter:blur(12px);box-shadow:0 10px 25px rgba(30,67,77,.13);transition:.2s}.surbhi-bubble:before{content:"";position:absolute;right:100%;top:38px;border:7px solid transparent;border-right-color:color-mix(in srgb,var(--app-paper) 84%,transparent)}.surbhi-bubble small,.surbhi-bubble strong,.surbhi-bubble span{display:block;font-family:"Montserrat","Manrope",sans-serif}.surbhi-bubble small{color:var(--app-primary);font-size:6px;font-weight:700;letter-spacing:1.1px}.surbhi-bubble strong{margin-top:5px;color:var(--ink);font-size:10px;line-height:1.3}.surbhi-bubble span{margin-top:5px;color:var(--muted);font-size:7px;line-height:1.5}.surbhi-bubble.success{background:rgba(231,251,241,.9);border-color:#bcebd6}.surbhi-bubble.success small{color:#13765a}.surbhi-bubble.warning{background:rgba(255,244,229,.92);border-color:#f2c995}.surbhi-bubble.warning small{color:#b4582d}.surbhi-bubble.completion{background:rgba(245,237,255,.93);border-color:#d8c2f4}.surbhi-bubble.completion small{color:#7146ad}.surbhi-bubble.is-hidden{opacity:0;transform:translateY(5px);pointer-events:none}
+.surbhi-companion.animations-off *{animation:none!important;transition:none!important}.surbhi-companion.animations-on[data-state="idle"] .surbhi-portrait{animation:surbhi-breathe 4.2s ease-in-out infinite}.surbhi-companion[data-state="thinking"] .surbhi-portrait{animation:surbhi-thinking 1.15s ease-in-out infinite}.surbhi-companion[data-state="thinking"] .surbhi-expression-badge{animation:surbhi-dots 1s steps(3) infinite}.surbhi-companion[data-state="success"] .surbhi-portrait{animation:surbhi-approve .75s cubic-bezier(.2,.8,.3,1)}.surbhi-companion[data-state="success"] .surbhi-expression-badge{animation:surbhi-badge-pop .7s ease}.surbhi-companion[data-state="warning"] .surbhi-portrait{animation:surbhi-warning .52s ease}.surbhi-companion[data-state="duplicate"] .surbhi-portrait{animation:surbhi-duplicate .78s ease}.surbhi-companion[data-state="done"] .surbhi-portrait{animation:surbhi-done .72s ease 2}.surbhi-companion[data-state="done"] .surbhi-state-ring{animation:surbhi-halo 1.1s ease 2}
+@keyframes surbhi-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}@keyframes surbhi-thinking{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-2.2deg) translateY(-3px)}}@keyframes surbhi-dots{0%{letter-spacing:0}50%{letter-spacing:2px}100%{letter-spacing:0}}@keyframes surbhi-approve{0%{transform:scale(.96)}40%{transform:translateY(-13px) rotate(-2deg) scale(1.05)}72%{transform:translateY(2px) rotate(1deg)}100%{transform:none}}@keyframes surbhi-badge-pop{40%{transform:scale(1.35) rotate(8deg)}100%{transform:none}}@keyframes surbhi-warning{20%,60%{transform:translateX(-6px) rotate(-1.5deg)}40%,80%{transform:translateX(6px) rotate(1.5deg)}}@keyframes surbhi-duplicate{30%{transform:translateY(8px) rotate(-4deg)}55%{transform:translateY(2px) rotate(3deg)}80%{transform:rotate(-2deg)}100%{transform:none}}@keyframes surbhi-done{0%{transform:none}40%{transform:translateY(-18px) scale(1.06)}70%{transform:translateY(2px) scale(.99)}100%{transform:none}}@keyframes surbhi-halo{45%{opacity:.95;transform:scale(1.07);filter:blur(5px)}100%{opacity:.58;transform:none}}
+.surbhi-particles{position:absolute;inset:0;overflow:visible}.surbhi-particle{position:absolute;left:50%;top:42%;width:6px;height:9px;border-radius:2px;background:var(--particle,#ffd44f);animation:surbhi-confetti 1.05s ease-out forwards}@keyframes surbhi-confetti{to{transform:translate(var(--x),var(--y)) rotate(430deg);opacity:0}}
+.surbhi-companion.minimized{width:190px}.surbhi-companion.minimized .surbhi-companion-body{display:none}.surbhi-companion.minimized .surbhi-companion-head{height:48px;padding:5px 2px 5px 9px}.surbhi-companion.minimized .surbhi-companion-head:before{content:"S";width:34px;height:34px;margin-right:7px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--app-primary),var(--app-secondary));color:#fff;font:800 14px "Montserrat","Manrope",sans-serif}.surbhi-companion.minimized .surbhi-companion-head>div:first-of-type{margin-right:auto}.surbhi-companion.minimized #assistantSettingsBtn{display:none}
+.surbhi-reopen{position:fixed;right:238px;bottom:60px;width:52px;height:52px;z-index:13;padding:0;border:2px solid white;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(24,60,71,.2);cursor:pointer}.surbhi-reopen.hidden{display:none!important}.surbhi-reopen img{width:100%;height:100%;object-fit:cover}.surbhi-reopen span{position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--app-accent);color:#fff;font:800 8px "Montserrat","Manrope",sans-serif;border:1px solid white}
+.assistant-settings-dialog{width:min(540px,92vw);padding:32px;text-align:left}.assistant-settings-dialog h2{font:700 24px "Montserrat","Manrope",sans-serif;color:var(--app-primary);margin:6px 0}.assistant-settings-dialog>p:not(.eyebrow){margin:0 0 18px}.assistant-setting-list{display:grid;gap:8px}.assistant-setting-list label{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--app-soft) 45%,white)}.assistant-setting-list strong,.assistant-setting-list small{display:block;font-family:"Montserrat","Manrope",sans-serif}.assistant-setting-list strong{font-size:10px}.assistant-setting-list small{margin-top:4px;color:var(--muted);font-size:7px}.assistant-setting-list input{width:35px;height:19px;accent-color:var(--app-primary)}.assistant-setting-list select{min-width:105px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;font:600 9px "Montserrat","Manrope",sans-serif}.assistant-settings-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:1200px){.surbhi-companion{right:16px}.surbhi-reopen{right:18px}}@media(max-width:780px){.surbhi-companion{right:8px;bottom:52px;transform:scale(.88);transform-origin:right bottom}.surbhi-reopen{right:12px;bottom:56px}.assistant-settings-dialog{padding:27px 20px}}@media(max-width:480px){.surbhi-companion{transform:scale(.78);right:5px}.assistant-setting-list label{align-items:flex-start}.assistant-settings-actions{display:grid;grid-template-columns:1fr}.assistant-settings-actions button{width:100%}}
+.surbhi-portrait img{border:0;border-radius:0;box-shadow:none;clip-path:polygon(45% 7%,57% 8%,67% 15%,72% 27%,70% 34%,75% 38%,72% 44%,65% 47%,64% 55%,67% 64%,64% 75%,61% 78%,59% 94%,55% 97%,51% 92%,50% 70%,48% 92%,45% 97%,41% 94%,42% 64%,38% 59%,34% 56%,28% 54%,26% 48%,30% 44%,35% 43%,29% 40%,28% 34%,33% 29%,34% 20%,39% 11%);filter:drop-shadow(0 13px 15px color-mix(in srgb,var(--app-primary) 23%,transparent))}.surbhi-state-ring{display:none}.surbhi-expression-badge{right:4px;top:13px}.surbhi-companion.demo-running #assistantDemoBtn{animation:assistant-demo-pulse .8s ease-in-out infinite;pointer-events:none}@keyframes assistant-demo-pulse{50%{background:var(--app-primary);color:#fff;transform:scale(1.08)}}
+
+/* Keep Surbhi inside her own theme-aware window while preserving every reaction animation. */
+.surbhi-companion{
+  right:22px;
+  width:340px;
+  padding:12px;
+  border:1px solid color-mix(in srgb,var(--app-primary) 24%,rgba(255,255,255,.72));
+  border-radius:20px;
+  background:linear-gradient(
+    145deg,
+    color-mix(in srgb,var(--app-paper) 92%,var(--app-soft) 8%),
+    color-mix(in srgb,var(--app-soft) 78%,var(--app-paper) 22%)
+  );
+  box-shadow:0 20px 46px color-mix(in srgb,var(--app-primary) 20%,transparent);
+  filter:none;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.surbhi-companion-head{
+  height:42px;
+  padding:0 2px 9px 7px;
+  border-bottom:1px solid color-mix(in srgb,var(--app-primary) 13%,transparent);
+}
+.surbhi-companion-head strong,
+.surbhi-companion-head small{ text-shadow:none; }
+.surbhi-companion-body{
+  grid-template-columns:156px minmax(0,1fr);
+  gap:10px;
+  padding:12px 2px 2px;
+}
+.surbhi-portrait{
+  width:156px;
+  height:194px;
+  border-radius:26px;
+  background:color-mix(in srgb,var(--app-soft) 65%,var(--app-paper));
+}
+.surbhi-portrait img{
+  clip-path:none;
+  border:3px solid rgba(255,255,255,.9);
+  border-radius:24px;
+  box-shadow:0 12px 25px color-mix(in srgb,var(--app-primary) 20%,transparent);
+  filter:none;
+  object-fit:cover;
+  object-position:center;
+}
+.surbhi-state-ring{
+  display:block;
+  inset:-4px;
+  border-radius:29px;
+}
+.surbhi-expression-badge{
+  right:7px;
+  top:8px;
+}
+.surbhi-bubble{
+  background:color-mix(in srgb,var(--app-paper) 92%,transparent);
+  border-color:color-mix(in srgb,var(--app-primary) 20%,rgba(255,255,255,.8));
+}
+.surbhi-companion.minimized{
+  width:208px;
+  padding:8px;
+}
+.surbhi-companion.minimized .surbhi-companion-head{
+  height:48px;
+  padding:4px 2px 4px 7px;
+  border-bottom:0;
+}
+.surbhi-reopen{right:22px}
+@media(max-width:480px){
+  .surbhi-companion{width:330px}
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="360" viewBox="0 0 420 360" role="img" aria-label="Animated preview of Surbhi workflow reactions">
+  <defs>
+    <clipPath id="surbhiCutout" clipPathUnits="objectBoundingBox">
+      <polygon points=".45 .07,.57 .08,.67 .15,.72 .27,.70 .34,.75 .38,.72 .44,.65 .47,.64 .55,.67 .64,.64 .75,.61 .78,.59 .94,.55 .97,.51 .92,.50 .70,.48 .92,.45 .97,.41 .94,.42 .64,.38 .59,.34 .56,.28 .54,.26 .48,.30 .44,.35 .43,.29 .40,.28 .34,.33 .29,.34 .20,.39 .11"/>
+    </clipPath>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#275b67" flood-opacity=".2"/></filter>
+    <linearGradient id="bubble" x1="0" x2="1"><stop stop-color="#f3fff9" stop-opacity=".94"/><stop offset="1" stop-color="#eef3ff" stop-opacity=".94"/></linearGradient>
+  </defs>
+  <style>
+    .character{transform-box:fill-box;transform-origin:center bottom;animation:reactions 10s ease-in-out infinite}
+    .label{font:700 13px Montserrat,Arial,sans-serif;fill:#174f57;text-anchor:middle;opacity:0}
+    .idle{animation:idleLabel 10s infinite}.thinking{animation:thinkingLabel 10s infinite}.success{animation:successLabel 10s infinite}.warning{animation:warningLabel 10s infinite}.duplicate{animation:duplicateLabel 10s infinite}.done{animation:doneLabel 10s infinite}
+    .spark{opacity:0;transform-box:fill-box;transform-origin:center;animation:spark 10s ease-out infinite}
+    .s2{animation-delay:.08s}.s3{animation-delay:.16s}.s4{animation-delay:.24s}
+    @keyframes reactions{
+      0%,8%,100%{transform:translateY(0) scale(1)}
+      4%{transform:translateY(-4px) scale(1.01)}
+      12%{transform:rotate(-3deg) translateY(-3px)}
+      18%{transform:rotate(2deg) translateY(-2px)}
+      24%{transform:translateY(-18px) scale(1.06)}
+      29%{transform:translateY(2px) scale(.99)}
+      36%{transform:translateX(-7px) rotate(-2deg)}
+      39%{transform:translateX(7px) rotate(2deg)}
+      42%{transform:translateX(-5px)}
+      49%{transform:translateY(9px) rotate(-4deg)}
+      54%{transform:translateY(1px) rotate(3deg)}
+      62%{transform:translateY(-20px) scale(1.07)}
+      68%{transform:translateY(1px)}
+      73%{transform:translateY(-14px) scale(1.04)}
+      79%,90%{transform:none}
+    }
+    @keyframes idleLabel{0%,9%,90%,100%{opacity:1}10%,89%{opacity:0}}
+    @keyframes thinkingLabel{10%,20%{opacity:1}0%,9%,21%,100%{opacity:0}}
+    @keyframes successLabel{22%,31%{opacity:1}0%,21%,32%,100%{opacity:0}}
+    @keyframes warningLabel{33%,44%{opacity:1}0%,32%,45%,100%{opacity:0}}
+    @keyframes duplicateLabel{46%,57%{opacity:1}0%,45%,58%,100%{opacity:0}}
+    @keyframes doneLabel{59%,82%{opacity:1}0%,58%,83%,100%{opacity:0}}
+    @keyframes spark{0%,58%,83%,100%{opacity:0;transform:translate(0,0) scale(.4)}64%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}78%{opacity:0;transform:translate(var(--x),var(--y)) scale(.7)}}
+  </style>
+  <g class="character" filter="url(#shadow)">
+    <image href="assistant-character.png" x="54" y="2" width="312" height="312" preserveAspectRatio="xMidYMid slice" clip-path="url(#surbhiCutout)"/>
+  </g>
+  <g aria-hidden="true">
+    <circle class="spark" style="--x:-52px;--y:-55px" cx="206" cy="180" r="5" fill="#ffd34e"/>
+    <circle class="spark s2" style="--x:62px;--y:-48px" cx="206" cy="180" r="5" fill="#39bd91"/>
+    <rect class="spark s3" style="--x:-70px;--y:10px" x="202" y="176" width="8" height="8" rx="2" fill="#9a69db"/>
+    <rect class="spark s4" style="--x:75px;--y:18px" x="202" y="176" width="8" height="8" rx="2" fill="#f17e58"/>
+  </g>
+  <rect x="70" y="302" width="280" height="42" rx="14" fill="url(#bubble)" stroke="#cce5df"/>
+  <text class="label idle" x="210" y="328">IDLE · READY TO HELP</text>
+  <text class="label thinking" x="210" y="328">THINKING · CHECKING…</text>
+  <text class="label success" x="210" y="328">CORRECT ACTION · GREAT!</text>
+  <text class="label warning" x="210" y="328">WARNING · LET’S RECHECK</text>
+  <text class="label duplicate" x="210" y="328">DUPLICATE PREVENTED</text>
+  <text class="label done" x="210" y="328">DONE RIGHT · COMPLETED</text>
+</svg>
